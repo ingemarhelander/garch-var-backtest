@@ -41,10 +41,10 @@ def parse_first_table(text):
     return np.array(dates), columns, np.array(rows)
 
 
-def load_market_returns(start="2000-01-01"):
-    """Daily log returns of the US stock market (Mkt-RF + RF) from `start`."""
+def load_market_returns(start="2000-01-01", end="2100-01-01"):
+    """Daily log returns of the US stock market (Mkt-RF + RF) from `start` to `end`."""
     text = download_french("F-F_Research_Data_Factors_daily_CSV")
     dates, columns, values = parse_first_table(text)
     simple = (values[:, columns.index("Mkt-RF")] + values[:, columns.index("RF")]) / 100
-    keep = dates >= np.datetime64(start)
+    keep = (dates >= np.datetime64(start)) & (dates <= np.datetime64(end))
     return dates[keep], np.log1p(simple[keep])

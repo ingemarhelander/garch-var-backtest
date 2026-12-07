@@ -14,6 +14,7 @@ from garchvar.data import load_market_returns
 from garchvar.garch import aic_bic, fit_garch, loglik_normal, loglik_t, variance_ewma, variance_garch
 
 DT = 1 / 252
+END = "2026-09-30"      # fixed end date, so the results do not change when new data is published
 HS_WINDOW = 500
 LEVELS = [0.95, 0.99]
 OUT = Path(__file__).resolve().parent / "results"
@@ -24,7 +25,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 def main():
     OUT.mkdir(exist_ok=True)
-    dates, r = load_market_returns(start="2000-01-01")
+    dates, r = load_market_returns(start="2000-01-01", end=END)
     n_half = len(r) // 2
     r_in, test = r[:n_half], slice(n_half, len(r))
     lines = [f"Data: US market (Mkt-RF + RF), Kenneth French Data Library, "
@@ -38,7 +39,9 @@ def main():
               "| | GARCH normal | GARCH t |", "|---|---|---|"]
     for dist, loglik in [("normal", loglik_normal), ("t", loglik_t)]:
         x, ll_in = fit_garch(r_in, DT, dist)
-        v = variance_garch(x, r, DT)            # filter the full series with in-sample parameters
+        # Filter the full series with in-sample parameters and in-sample starting variance,
+        # so no out-of-sample data is used.
+        v = variance_garch(x, r, DT, v0=np.var(r_in, ddof=1) / DT)
         ll_out = loglik(x, r[test], DT, v[n_half:])
         aic, bic = aic_bic(ll_in.sum(), len(x), len(r_in))
         fits[dist] = dict(x=x, v=v, ll_in=ll_in.sum(), ll_out=ll_out.sum(), aic=aic, bic=bic)

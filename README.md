@@ -6,13 +6,15 @@ This project fits GARCH(1,1) models to daily US stock market returns and tests h
 
 ## How to run
 
+Requires Python 3.10 or newer.
+
 ```bash
 pip install -r requirements.txt
 python run.py      # downloads the data and writes results/ (1–2 minutes)
 pytest             # 6 tests
 ```
 
-The data is the daily US market return (Mkt-RF + RF) from the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html). `run.py` downloads it.
+The data is the daily US market return (Mkt-RF + RF) from the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), 2000-01-03 to 2026-09-30. `run.py` downloads it.
 
 ## What it does
 

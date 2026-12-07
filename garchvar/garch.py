@@ -11,11 +11,14 @@ from scipy.optimize import minimize
 from scipy.special import gammaln
 
 
-def variance_garch(x, r, dt):
-    """Conditional variance. v[i] is the variance of r[i]; v[-1] is the next-day forecast."""
+def variance_garch(x, r, dt, v0=None):
+    """Conditional variance. v[i] is the variance of r[i]; v[-1] is the next-day forecast.
+
+    v0 is the starting variance. Default: the sample variance of r.
+    """
     beta0, beta1, beta2 = x[1], x[2], x[3]
     v = np.empty(len(r) + 1)
-    v[0] = np.var(r, ddof=1) / dt
+    v[0] = np.var(r, ddof=1) / dt if v0 is None else v0
     for i in range(len(r)):
         v[i + 1] = beta0 + beta1 * v[i] + beta2 / dt * r[i] ** 2
     return v
