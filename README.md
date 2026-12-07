@@ -38,7 +38,3 @@ r_i = ν·dt + sqrt(v_i·dt)·ξ_i,   v_{i+1} = β0 + β1·v_i + (β2/dt)·r_i²
 The parameters are fitted once on 2000–2013 and never updated. Re-fitting them, for example once a year, is a natural next step.
 
 All parameter estimates and p-values are in [results/results.md](results/results.md).
-
-## Background
-
-This started from a computer exercise in TPPE61 Financial Optimization at Linköping University, where I wrote GARCH maximum likelihood estimation in MATLAB. This repository is my own extension in Python, with open data and a VaR backtest.
