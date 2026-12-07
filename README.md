@@ -1,6 +1,6 @@
 # GARCH volatility and Value-at-Risk backtest
 
-I fit GARCH(1,1) models to daily US stock market returns and test how well they forecast one-day Value-at-Risk (VaR) on data the models have not seen.
+This project fits GARCH(1,1) models to daily US stock market returns and tests how well they forecast one-day Value-at-Risk (VaR) on data the models have not seen.
 
 ![Exceedances](results/exceedances.png)
 
